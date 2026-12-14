@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MRX0E — Portfolio & Works</title>
+  <meta name="description" content="Indie Games, Creative Tools & Interactive Experiments by MRX0E." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #09090b;
+      --bg-card: #121216;
+      --bg-card-hover: #17171d;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(224, 60, 40, 0.45);
+      --accent: #e03c28;
+      --accent-soft: rgba(224, 60, 40, 0.14);
+      --accent-warm: #f27d42;
+      --text: #f4f4f6;
+      --text-muted: #9898a6;
+      --text-dim: #5c5c6b;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(224, 60, 40, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(242, 125, 66, 0.06) 0%, transparent 40%);
+    }
+
+    /* 细腻网格背景 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(ellipse at top, black 30%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse at top, black 30%, transparent 80%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    /* 顶部导航 */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link, .lang-btn {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .nav-link:hover, .lang-btn:hover {
+      color: var(--text);
+      border-color: var(--border-accent);
+      background: var(--accent-soft);
+    }
+
+    /* 个人主视觉区 */
+    .hero {
+      padding: 52px 0 40px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--accent-warm);
+      background: rgba(224, 60, 40, 0.1);
+      border: 1px solid rgba(224, 60, 40, 0.28);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      letter-spacing: 0.05em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .motto {
+      font-family: var(--mono);
+      font-size: clamp(0.92rem, 2vw, 1.08rem);
+      color: var(--text);
+      opacity: 0.9;
+      margin-bottom: 14px;
+    }
+
+    .cursor {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 600;
+      margin-left: 2px;
+      animation: blink 1.05s steps(2, start) infinite;
+    }
+
+    @keyframes blink {
+      to { visibility: hidden; }
+    }
+
+    .hero-bio {
+      max-width: 620px;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* 分类筛选栏 */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 12px 0 24px;
+      flex-wrap: wrap;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(224, 60, 40, 0.35);
+    }
+
+    .count-label {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    /* Bento 卡片网格 */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      overflow: hidden;
+      transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease;
+    }
+
+    .card.featured {
+      grid-column: span 2;
+      background: linear-gradient(135deg, rgba(224, 60, 40, 0.08) 0%, rgba(18, 18, 22, 0.96) 55%);
+    }
+
+    /* 鼠标跟随聚光灯 */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(224, 60, 40, 0.11),
+        transparent 45%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .badge.highlight {
+      color: #ff9c8f;
+      border-color: rgba(224, 60, 40, 0.4);
+      background: rgba(224, 60, 40, 0.14);
+    }
+
+    .card-year {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--text-dim);
+    }
+
+    .card-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 12px 0 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .card.featured .card-title {
+      font-size: 1.6rem;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      max-width: 680px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 8px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #09090b;
+      border-color: var(--text);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(224, 60, 40, 0.4);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    /* 页脚 */
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 720px) {
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+      .card.featured {
+        grid-column: span 1;
+      }
+      .hero {
+        padding: 36px 0 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>MRX0E // WORKS</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="https://mrx0e.top" target="_blank" rel="noopener">MrX-BLOG ↗</a>
+        <a class="nav-link" href="https://github.com/MRX0E" target="_blank" rel="noopener">GitHub ↗</a>
+        <button class="lang-btn" id="langToggle" type="button">EN / 中文</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-tag" id="heroTag">一期一会 · INDIE ARCHIVE</div>
+      <h1>MrX <span>(MRX0E)</span></h1>
+      <p class="motto">Je suis le Jésus athé et le bouddha taré<span class="cursor">|</span></p>
+      <p class="hero-bio" id="heroBio"></p>
+    </section>
+
+    <div class="toolbar">
+      <div class="filters" id="filterBar"></div>
+      <div class="count-label" id="countLabel"></div>
+    </div>
+
+    <main class="bento-grid" id="projectGrid"></main>
+
+    <footer>
+      <span>© <span id="year"></span> MRX0E · Built with pure HTML/CSS/JS</span>
+      <span>Blog: <a href="https://mrx0e.top" target="_blank" rel="noopener">mrx0e.top</a></span>
+    </footer>
+  </div>
+
+  <script>
+    /* =====================================================================
+     * 作品集数据配置区（以后新增项目，只需在 PROJECTS 数组里加一项即可）
+     * ===================================================================== */
+    const PROJECTS = [
+      {
+        id: "we-come-in-peace",
+        category: "games",
+        featured: true,
+        year: "2026",
+        title: {
+          zh: "We Come in Peace (Probably)",
+          en: "We Come in Peace (Probably)"
+        },
+        desc: {
+          zh: "双语外星伪装者抓捕独立游戏。在混乱的线索与对话中揪出潜伏的外星访客——参展三个独立游戏 Game Jam 的原创参赛作品。",
+          en: "A bilingual alien-imposter catching indie game. Spot disguised extraterrestrial visitors through sharp deduction—created and submitted across three Game Jams."
+        },
+        badges: [
+          { text: "Game Jam ×3", highlight: true },
+          { text: "Indie Game" },
+          { text: "ZH / EN" }
+        ],
+        links: [
+          {
+            label: { zh: "▶ 在线试玩", en: "▶ Play Now" },
+            url: "https://mrx0e.github.io/we-come-in-peace-probably/",
+            primary: true
+          },
+          {
+            label: { zh: "GitHub 源码", en: "GitHub Repo" },
+            url: "https://github.com/MRX0E/we-come-in-peace-probably",
+            primary: false
+          }
+        ]
+      },
+      {
+        id: "dm-receipt",
+        category: "tools",
+        featured: false,
+        year: "2026",
+        title: {
+          zh: "DM Receipt · 聊天记录热敏小票",
+          en: "DM Receipt"
+        },
+        desc: {
+          zh: "把聊天记录或截图丢进去，一键打印出热敏小票风格的毒舌账单与情绪诊断分享卡。",
+          en: "Turn messy chat logs and screenshots into brutal, shareable thermal-receipt roast summaries."
+        },
+        badges: [
+          { text: "Shipmas", highlight: true },
+          { text: "AI Web Tool" }
+        ],
+        links: [
+          // 如果 dm-receipt 部署了在线访问地址，把下面注释打开或替换对应 URL 即可
+          // {
+          //   label: { zh: "▶ 打开工具", en: "▶ Launch Tool" },
+          //   url: "https://mrx0e.github.io/dm-receipt/",
+          //   primary: true
+          // },
+          {
+            label: { zh: "GitHub 源码", en: "GitHub Repo" },
+            url: "https://github.com/MRX0E/dm-receipt",
+            primary: true
+          }
+        ]
+      },
+      {
+        id: "holiday-pages",
+        category: "interactive",
+        featured: false,
+        year: "2026",
+        title: {
+          zh: "3D 极光圣诞粒子许愿树",
+          en: "3D Aurora Particle Wish Tree"
+        },
+        desc: {
+          zh: "零后端的 3D 粒子互动单页合集，内置极光着色器背景、音乐盒八音琴、心愿盲盒、加密信件分享与星尘小游戏。",
+          en: "Interactive 3D WebGL/particle holiday experiences featuring aurora shaders, chime piano, secret wish letters, and mini-games."
+        },
+        badges: [
+          { text: "3D Particle", highlight: true },
+          { text: "Interactive Web" }
+        ],
+        links: [
+          {
+            label: { zh: "▶ 极光星愿版", en: "▶ Aurora Wish Tree" },
+            url: "https://mrx0e.github.io/holiday-pages/tree/",
+            primary: true
+          },
+          {
+            label: { zh: "▶ 可爱粒子版", en: "▶ Cute Particle Tree" },
+            url: "https://mrx0e.github.io/holiday-pages/tree2/",
+            primary: false
+          },
+          {
+            label: { zh: "GitHub", en: "GitHub" },
+            url: "https://github.com/MRX0E/holiday-pages",
+            primary: false
+          }
+        ]
+      }
+    ];
+
+    const UI_TEXT = {
+      zh: {
+        bio: "独立游戏创作者 & 创造性工具开发者。偏爱有主题表达的机制设计、古怪有趣的小工具，以及能发给朋友会心一笑的互动单页。",
+        categories: [
+          { key: "all", label: "全部" },
+          { key: "games", label: "游戏 Games" },
+          { key: "tools", label: "工具 Tools" },
+          { key: "interactive", label: "互动单页 Interactive" }
+        ],
+        count: (n) => `共 ${n} 个作品`,
+        toggleBtn: "EN"
+      },
+      en: {
+        bio: "Indie game creator & creative toolmaker. Building mechanics with thematic soul, sharp little web utilities, and interactive pages worth sharing with friends.",
+        categories: [
+          { key: "all", label: "All Works" },
+          { key: "games", label: "Games" },
+          { key: "tools", label: "Tools" },
+          { key: "interactive", label: "Interactive" }
+        ],
+        count: (n) => `${n} project${n === 1 ? "" : "s"}`,
+        toggleBtn: "中文"
+      }
+    };
+
+    const savedLang = localStorage.getItem("mrx_lang");
+    let currentLang = savedLang || (navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en");
+    let currentCategory = "all";
+
+    const gridEl = document.getElementById("projectGrid");
+    const filterEl = document.getElementById("filterBar");
+    const bioEl = document.getElementById("heroBio");
+    const countEl = document.getElementById("countLabel");
+    const langBtn = document.getElementById("langToggle");
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function render() {
+      const t = UI_TEXT[currentLang];
+      document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+      bioEl.textContent = t.bio;
+      langBtn.textContent = t.toggleBtn;
+
+      // 渲染分类按钮
+      filterEl.innerHTML = t.categories.map(cat => `
+        <button class="filter-btn ${cat.key === currentCategory ? "active" : ""}" data-cat="${cat.key}">
+          ${cat.label}
+        </button>
+      `).join("");
+
+      // 过滤并渲染卡片
+      const list = currentCategory === "all"
+        ? PROJECTS
+        : PROJECTS.filter(p => p.category === currentCategory);
+
+      countEl.textContent = t.count(list.length);
+
+      gridEl.innerHTML = list.map(p => `
+        <article class="card ${p.featured && currentCategory === "all" ? "featured" : ""}">
+          <div>
+            <div class="card-header">
+              <div class="badges">
+                ${p.badges.map(b => `<span class="badge ${b.highlight ? "highlight" : ""}">${b.text}</span>`).join("")}
+              </div>
+              <span class="card-year">${p.year}</span>
+            </div>
+            <h2 class="card-title">${p.title[currentLang]}</h2>
+            <p class="card-desc">${p.desc[currentLang]}</p>
+          </div>
+          <div class="card-actions">
+            ${p.links.map(link => `
+              <a class="btn ${link.primary ? "btn-primary" : "btn-ghost"}"
+                 href="${link.url}" target="_blank" rel="noopener">
+                ${link.label[currentLang]}
+              </a>
+            `).join("")}
+          </div>
+        </article>
+      `).join("");
+
+      bindCardSpotlight();
+    }
+
+    function bindCardSpotlight() {
+      document.querySelectorAll(".card").forEach(card => {
+        card.addEventListener("mousemove", e => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+        });
+      });
+    }
+
+    filterEl.addEventListener("click", e => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      currentCategory = btn.dataset.cat;
+      render();
+    });
+
+    langBtn.addEventListener("click", () => {
+      currentLang = currentLang === "zh" ? "en" : "zh";
+      localStorage.setItem("mrx_lang", currentLang);
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
