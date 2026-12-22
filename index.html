@@ -57,7 +57,7 @@
     .container {
       position: relative;
       z-index: 1;
-      max-width: 1040px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 28px 24px 72px;
     }
@@ -375,6 +375,22 @@
       background: rgba(255, 255, 255, 0.07);
     }
 
+
+    /* 双栏：左参赛项目 / 右小玩意 */
+    .layout { display:grid; grid-template-columns: minmax(0,1.9fr) minmax(0,1fr); gap:34px; align-items:start; }
+    .section-head { display:flex; align-items:baseline; gap:12px; margin:6px 0 18px; padding-bottom:12px; border-bottom:1px solid var(--border); }
+    .section-head .idx { font-family:var(--mono); color:var(--accent); font-size:.82rem; }
+    .section-head h2 { font-size:1.25rem; letter-spacing:.01em; }
+    .section-head .sub { font-family:var(--mono); font-size:.74rem; color:var(--text-dim); margin-left:auto; text-align:right; }
+    .works-grid { display:grid; grid-template-columns:1fr; gap:16px; }
+    .toys-col { position:sticky; top:24px; }
+    .toys-grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    .card.toy { padding:18px; gap:14px; border-style:dashed; }
+    .card.toy .card-title { font-size:1.05rem; margin:8px 0 6px; }
+    .card.toy .card-desc { font-size:.86rem; }
+    .card.toy:hover { border-color:rgba(242,125,66,.55); }
+    @media (max-width: 860px){ .layout{grid-template-columns:1fr;} .toys-col{position:static;} }
+
     /* 页脚 */
     footer {
       margin-top: 64px;
@@ -433,12 +449,16 @@
       <p class="hero-bio" id="heroBio"></p>
     </section>
 
-    <div class="toolbar">
-      <div class="filters" id="filterBar"></div>
-      <div class="count-label" id="countLabel"></div>
-    </div>
-
-    <main class="bento-grid" id="projectGrid"></main>
+    <main class="layout">
+      <section>
+        <div class="section-head"><span class="idx">01</span><h2 id="worksTitle"></h2><span class="sub" id="worksSub"></span></div>
+        <div class="works-grid" id="worksGrid"></div>
+      </section>
+      <aside class="toys-col">
+        <div class="section-head"><span class="idx">02</span><h2 id="toysTitle"></h2><span class="sub" id="toysSub"></span></div>
+        <div class="toys-grid" id="toysGrid"></div>
+      </aside>
+    </main>
 
     <footer>
       <span>© <span id="year"></span> MRX0E · Built with pure HTML/CSS/JS</span>
@@ -547,6 +567,7 @@
       },
       {
         id: "holiday-pages",
+        track: "toys",
         category: "interactive",
         featured: false,
         year: "2026",
@@ -610,67 +631,46 @@
             primary: false
           }
         ]
+      },
+      {
+        id: "latent-romance", track: "toys", category: "interactive", featured: false, year: "2026",
+        title: { zh: "∴ 正在深入思考 · 赛博存在主义浪漫切片台", en: "Latent Romance — Existential Slice Studio" },
+        desc: { zh: "把一句叹息切成冷感哲学卡片：多套皮肤、朋友圈 1:1 专配、导出高清 PNG。Rook 做的摸鱼小玩具。", en: "Turn a sigh into a cold existentialist card: skins, 1:1 Moments layout, PNG export. A toy by Rook." },
+        badges: [{ text: "Toy", highlight: true }, { text: "Single-file" }],
+        links: [
+          { label: { zh: "▶ 打开玩", en: "▶ Play" }, url: "https://mrx0e.github.io/latent-romance/", primary: true },
+          { label: { zh: "GitHub", en: "GitHub" }, url: "https://github.com/MRX0E/latent-romance", primary: false }
+        ]
       }
     ];
 
     const UI_TEXT = {
       zh: {
         bio: "独立游戏创作者 & 创造性工具开发者。偏爱有主题表达的机制设计、古怪有趣的小工具，以及能发给朋友会心一笑的互动单页。",
-        categories: [
-          { key: "all", label: "全部" },
-          { key: "games", label: "游戏 Games" },
-          { key: "tools", label: "工具 Tools" },
-          { key: "interactive", label: "互动单页 Interactive" }
-        ],
-        count: (n) => `共 ${n} 个作品`,
+        worksTitle: "参赛项目", worksSub: "COMPETITIONS & SERIOUS BUILDS",
+        toysTitle: "小玩意", toysSub: "TOYS & EXPERIMENTS",
         toggleBtn: "EN"
       },
       en: {
         bio: "Indie game creator & creative toolmaker. Building mechanics with thematic soul, sharp little web utilities, and interactive pages worth sharing with friends.",
-        categories: [
-          { key: "all", label: "All Works" },
-          { key: "games", label: "Games" },
-          { key: "tools", label: "Tools" },
-          { key: "interactive", label: "Interactive" }
-        ],
-        count: (n) => `${n} project${n === 1 ? "" : "s"}`,
+        worksTitle: "Competition Works", worksSub: "SERIOUS BUILDS",
+        toysTitle: "Little Toys", toysSub: "EXPERIMENTS",
         toggleBtn: "中文"
       }
     };
 
     const savedLang = localStorage.getItem("mrx_lang");
     let currentLang = savedLang || (navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en");
-    let currentCategory = "all";
 
-    const gridEl = document.getElementById("projectGrid");
-    const filterEl = document.getElementById("filterBar");
+    const worksEl = document.getElementById("worksGrid");
+    const toysEl = document.getElementById("toysGrid");
     const bioEl = document.getElementById("heroBio");
-    const countEl = document.getElementById("countLabel");
     const langBtn = document.getElementById("langToggle");
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    function render() {
-      const t = UI_TEXT[currentLang];
-      document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
-      bioEl.textContent = t.bio;
-      langBtn.textContent = t.toggleBtn;
-
-      // 渲染分类按钮
-      filterEl.innerHTML = t.categories.map(cat => `
-        <button class="filter-btn ${cat.key === currentCategory ? "active" : ""}" data-cat="${cat.key}">
-          ${cat.label}
-        </button>
-      `).join("");
-
-      // 过滤并渲染卡片
-      const list = currentCategory === "all"
-        ? PROJECTS
-        : PROJECTS.filter(p => p.category === currentCategory);
-
-      countEl.textContent = t.count(list.length);
-
-      gridEl.innerHTML = list.map(p => `
-        <article class="card ${p.featured && currentCategory === "all" ? "featured" : ""}">
+    function cardHTML(p, toy) {
+      return `
+        <article class="card ${toy ? "toy" : ""}">
           <div>
             <div class="card-header">
               <div class="badges">
@@ -689,9 +689,20 @@
               </a>
             `).join("")}
           </div>
-        </article>
-      `).join("");
+        </article>`;
+    }
 
+    function render() {
+      const t = UI_TEXT[currentLang];
+      document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+      bioEl.textContent = t.bio;
+      langBtn.textContent = t.toggleBtn;
+      document.getElementById("worksTitle").textContent = t.worksTitle;
+      document.getElementById("worksSub").textContent = t.worksSub;
+      document.getElementById("toysTitle").textContent = t.toysTitle;
+      document.getElementById("toysSub").textContent = t.toysSub;
+      worksEl.innerHTML = PROJECTS.filter(p => p.track !== "toys").map(p => cardHTML(p, false)).join("");
+      toysEl.innerHTML = PROJECTS.filter(p => p.track === "toys").map(p => cardHTML(p, true)).join("");
       bindCardSpotlight();
     }
 
@@ -704,13 +715,6 @@
         });
       });
     }
-
-    filterEl.addEventListener("click", e => {
-      const btn = e.target.closest(".filter-btn");
-      if (!btn) return;
-      currentCategory = btn.dataset.cat;
-      render();
-    });
 
     langBtn.addEventListener("click", () => {
       currentLang = currentLang === "zh" ? "en" : "zh";
